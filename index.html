@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Захар | Сайти для малого бізнесу від 3 000 грн</title>
-<meta name="description" content="Роблю сучасні сайти для СТО, ветклінік, салонів, кав'ярень і садиб. Безкоштовний макет, оплата після того, як побачите готовий сайт.">
+<meta name="description" content="Роблю сучасні сайти для СТО, ветклінік, салонів, кав'ярень і садиб. Спершу безкоштовний макет, потім готовий сайт від 3 000 грн.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,7 @@ section{padding:clamp(64px,8vw,104px) 0}
 .head p{color:var(--muted);max-width:580px;font-size:clamp(15.5px,1.4vw,17px)}
 
 /* ---------- Works ---------- */
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
 .thumb{position:relative;isolation:isolate;overflow:hidden;height:172px;display:grid;place-items:center;padding:26px 28px 6px;text-align:center;font-size:14px;font-weight:800;line-height:1.3;color:#fff;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 /* browser-window mockup */
@@ -107,11 +107,11 @@ section{padding:clamp(64px,8vw,104px) 0}
 
 /* ---------- Prices ---------- */
 #prices{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .price{position:relative;background:var(--panel-solid);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(28px,3.5vw,42px)}
 .price.top{border-color:transparent;background:linear-gradient(180deg,#1a1631,#121319 70%) padding-box,linear-gradient(160deg,rgba(164,139,255,.95),rgba(45,212,170,.45) 55%,rgba(255,255,255,.08)) border-box;box-shadow:0 40px 90px -45px rgba(139,109,255,.6)}
 .price h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.price .sum{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.price .sum{white-space:nowrap;font-size:clamp(26px,2.7vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .price .sum small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:4px}
 .price ul{list-style:none;display:grid;gap:13px}
 .price li{display:flex;gap:12px;color:var(--soft);font-size:15px;line-height:1.5}
@@ -156,6 +156,7 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
 /* ---------- Responsive ---------- */
 @media(max-width:960px){
   .works{grid-template-columns:1fr 1fr;gap:16px}
+  .work:first-child{grid-column:1/-1}
 }
 @media(max-width:900px){
   .menu{display:none}
@@ -163,7 +164,7 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
   .facts{grid-template-columns:1fr}
   .fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 20px}
   .fact+.fact{border-left:0;border-top:1px solid var(--line)}
-  .fact b{font-size:17px}
+  .fact b{font-size:17px;white-space:nowrap}
   .fact span{text-align:right}
   .steps{grid-template-columns:1fr 1fr;gap:14px}
   .prices{grid-template-columns:1fr;gap:16px}
@@ -208,14 +209,14 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
 <section class="hero">
   <div class="wrap">
     <div class="pill"><span class="dot"></span>Приймаю нові замовлення</div>
-    <h1>Сайт для вашого бізнесу <span>за 2–3 дні</span></h1>
-    <p class="lead">Мене звати Захар. Роблю сучасні сайти для СТО, ветклінік, салонів краси, кав'ярень і садиб. Спочатку безкоштовно показую макет, а платите ви тільки після того, як побачите готовий сайт.</p>
+    <h1>Сайт для вашого бізнесу <span>від 2 днів</span></h1>
+    <p class="lead">Мене звати Захар. Роблю сучасні сайти для СТО, ветклінік, салонів краси, кав'ярень і садиб. Спочатку безкоштовно показую макет головної сторінки, і тільки після вашого «так» беруся за весь сайт.</p>
     <div class="hero-btns">
       <a href="#works" class="btn btn-main">Подивитися приклади</a>
       <a href="#contact" class="btn btn-ghost">Обговорити сайт</a>
     </div>
     <div class="facts">
-      <div class="fact"><b>від 3 000 грн</b><span>за готовий сайт</span></div>
+      <div class="fact"><b>від 3 000 грн</b><span>за сайт, домен окремо</span></div>
       <div class="fact"><b>Безкоштовно</b><span>макет під ваш бізнес</span></div>
       <div class="fact"><b>0 грн / міс</b><span>за хостинг</span></div>
     </div>
@@ -229,6 +230,7 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
       <p>Демо-сайти для різних ніш. Відкрийте з телефона: саме так їх побачать ваші клієнти.</p>
     </div>
     <div class="works">
+      <a class="work" href="https://streetcat-studio.github.io/demo-vikna-rozrahunok/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#312e81,#818cf8)">Калькулятор</div><div class="work-body"><h3>Розрахунок ціни онлайн</h3><p>Клієнт обирає вікно, вводить розміри й одразу бачить орієнтовну ціну.</p><span class="open">Відкрити →</span></div></a>
       <a class="work" href="https://zahandr543-web.github.io/demo-sto/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#1f2937,#ef4444)">СТО</div><div class="work-body"><h3>Автосервіс</h3><p>Послуги з цінами, запис у Viber, графік і карта.</p><span class="open">Відкрити →</span></div></a>
       <a class="work" href="https://zahandr543-web.github.io/demo-vet/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#0ea5e9,#22c55e)">Ветклініка</div><div class="work-body"><h3>Ветеринарна клініка</h3><p>Послуги, лікарі, запис на прийом.</p><span class="open">Відкрити →</span></div></a>
       <a class="work" href="https://zahandr543-web.github.io/demo-dent/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#0e9aa7,#0a6d77)">Стоматологія</div><div class="work-body"><h3>Стоматологія</h3><p>Прайс, лікарі, безкоштовна консультація.</p><span class="open">Відкрити →</span></div></a>
@@ -245,13 +247,13 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
   <div class="wrap">
     <div class="head">
       <h2>Як я працюю</h2>
-      <p>Без передоплати і без ризику для вас.</p>
+      <p>Спершу безкоштовний макет, потім ваше рішення.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Подобається, працюємо далі. Ні, ви нічого не винні.</p></div>
+      <div class="step"><div class="num">1</div><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Подобається, погоджуємо обсяг і ціну. Ні, ви нічого не винні.</p></div>
       <div class="step"><div class="num">2</div><h3>Збираю інформацію</h3><p>Більшість беру з вашого Google і Instagram. Від вас тільки перевірити і дати фото, якщо треба.</p></div>
-      <div class="step"><div class="num">3</div><h3>Готовий сайт за 2–3 дні</h3><p>Надсилаю посилання, ви перевіряєте все з телефона і компʼютера. Правки вношу до результату, який вас влаштовує.</p></div>
-      <div class="step"><div class="num">4</div><h3>Оплата і запуск</h3><p>Платите на картку, коли все подобається. Підключаю домен, і сайт працює під вашою адресою.</p></div>
+      <div class="step"><div class="num">3</div><h3>Роблю весь сайт</h3><p>Візитка готова за 2–3 дні, розширений сайт до 10 днів після отримання матеріалів. Надсилаю посилання, ви перевіряєте все з телефона і компʼютера. Правки в межах погодженого обсягу вношу без обмежень.</p></div>
+      <div class="step"><div class="num">4</div><h3>Оплата і запуск</h3><p>Візитку оплачуєте на картку, коли перевірили готовий сайт. Для розширеного сайту й каталогу: 30% після згоди на макет і ціну, решта після перевірки. Потім підключаю домен.</p></div>
     </div>
   </div>
 </section>
@@ -271,6 +273,7 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
           <li>Відгуки, графік, адреса з картою</li>
           <li>Кнопки «Подзвонити», Viber, Telegram</li>
           <li>Зручно з телефона</li>
+          <li>Без передоплати</li>
         </ul>
       </div>
       <div class="price top">
@@ -281,10 +284,22 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
           <li>Кілька сторінок або великий прайс</li>
           <li>Галерея номерів, робіт чи меню</li>
           <li>Форма заявки з повідомленням вам у Telegram</li>
+          <li>30% після згоди на макет, решта після готового сайту</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h3>Сайт із каталогом</h3>
+        <div class="sum">Індивідуально</div>
+        <ul>
+          <li>Товари з фото, описом і цінами</li>
+          <li>Поділ за категоріями чи виробниками</li>
+          <li>Товари оновлюю я або ви самі через адмінку</li>
+          <li>Ціна залежить від кількості товарів</li>
+          <li>30% після згоди на макет, решта після готового сайту</li>
         </ul>
       </div>
     </div>
-    <p class="incl">У ціну входить домен на перший рік. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
+    <p class="incl">Домен оплачується окремо. Ви реєструєте його на себе, тож адреса сайту належить вам, а я допоможу з реєстрацією і підключу. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
   </div>
 </section>
 
@@ -293,9 +308,11 @@ footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
     <div class="head"><h2>Часті питання</h2></div>
     <div class="faq">
       <details><summary>Навіщо сайт, якщо є Instagram?</summary><p>Багато людей шукають послуги через Google. Без сайту там видно тільки адресу й телефон, а на сайті клієнт одразу бачить ціни, фото і може записатися в один клік.</p></details>
-      <details><summary>Чи треба платити щомісяця?</summary><p>Ні. Хостинг безкоштовний, домен на перший рік входить у ціну. Далі домен продовжуєте раз на рік, я нагадаю.</p></details>
+      <details><summary>Чи треба платити щомісяця?</summary><p>Ні. Хостинг безкоштовний. Окремо платите лише за домен, раз на рік. Я нагадаю, коли його час продовжити.</p></details>
+      <details><summary>Що таке домен і чому він окремо?</summary><p>Це адреса вашого сайту, наприклад nazva.com.ua. Ви реєструєте її на себе, тому вона належить вам, а не мені. Я підкажу, де зареєструвати, і сам усе підключу.</p></details>
+      <details><summary>Як відбувається оплата?</summary><p>На картку. Візитку оплачуєте повністю після перевірки готового сайту. Для розширеного сайту й каталогу 30% передоплати після того, як ви погодили макет і ціну, решту 70% після перевірки готового сайту.</p></details>
       <details><summary>Що потрібно від мене?</summary><p>Небагато: перевірити тексти, дати кілька фото і прайс. Решту я зберу з вашого Google та Instagram.</p></details>
-      <details><summary>А якщо результат не сподобається?</summary><p>Ви нічого не платите, поки не побачите готовий сайт і не скажете, що все влаштовує.</p></details>
+      <details><summary>А якщо результат не сподобається?</summary><p>Спершу ви бачите безкоштовний макет і лише потім вирішуєте, чи працювати далі. Після цього вношу правки в межах погодженого обсягу, доки вас усе не влаштує.</p></details>
       <details><summary>Чи буде сайт видно в Google?</summary><p>Так. Налаштую, щоб Google його знайшов, і допоможу додати посилання у ваш профіль на картах.</p></details>
     </div>
   </div>

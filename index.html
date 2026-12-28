@@ -2,365 +2,630 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Захар | Сайти для малого бізнесу від 3 000 грн</title>
-<meta name="description" content="Роблю сучасні сайти для СТО, ветклінік, салонів, кав'ярень і садиб. Спершу безкоштовний макет, потім готовий сайт від 3 000 грн.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сайт для вашого бізнесу від 2 днів, від 3 000 грн | Захар</title>
+<meta name="description" content="Роблю сучасні сайти для СТО, ветклінік, салонів краси, кав'ярень і садиб. Спочатку безкоштовний макет, потім готовий сайт від 3 000 грн.">
+<meta name="theme-color" content="#070607">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://streetcat-studio.github.io/">
+<meta property="og:title" content="Сайт для вашого бізнесу від 2 днів">
+<meta property="og:description" content="Спочатку безкоштовно показую макет головної сторінки, і тільки після вашого «так» беруся за весь сайт. Від 3 000 грн.">
+<meta property="og:image" content="https://streetcat-studio.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Сайт для вашого бізнесу від 2 днів">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
+/* Запасний шрифт приблизно тієї ж ширини, щоб сторінка не стрибала, поки вантажиться основний */
+@font-face{font-family:"Condensed Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");size-adjust:60%}
+
 :root{
-  --bg:#0b0c10; --panel:rgba(255,255,255,.035); --panel-solid:#121319; --band:#0e0f14;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
-  --ink:#f5f6f8; --muted:#a7afbd; --soft:#d4d8e0;
-  --accent:#8b6dff; --accent-l:#a48bff; --accent2:#2dd4aa;
-  --r-lg:24px; --r-md:16px;
+  --bg:#070607;--line:rgba(255,255,255,.11);
+  --ink:#f5f3f1;--soft:#d8d4d1;--mut:#aba7a4;
+  --red:#c8102e;--red-l:#ff4048;
+  --btn:linear-gradient(#e01f3d,#b90d29);
+  --head:"Sofia Sans Extra Condensed","Condensed Fallback","Arial Narrow",sans-serif;
+  --pad:80px;--bar:0px;--header:88px;
   --ease:cubic-bezier(.22,1,.36,1);
-  /* legacy alias */
-  --radius:var(--r-lg);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(66px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;counter-reset:sec}
-::selection{background:rgba(139,109,255,.35);color:#fff}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-padding:calc(var(--header) + 12px) 0 calc(var(--bar) + 16px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;padding-bottom:var(--bar);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+ul,ol{list-style:none;padding:0}
+img,svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w{max-width:calc(1280px + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
 
-/* ---------- Header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.7);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
-header.scrolled{border-bottom-color:var(--line);background:rgba(11,12,16,.86)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px;letter-spacing:-.01em}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 8px 20px -8px rgba(139,109,255,.8)}
-.menu{display:flex;gap:32px;color:var(--muted);font-weight:600;font-size:14.5px}
-.menu a{position:relative;padding:6px 0;transition:color .25s}
-.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.menu a:hover{color:var(--ink)}
-.menu a:hover::after{transform:scaleX(1)}
+h1,h2,.x{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:.9}
+h2,.grad{font-size:clamp(50px,5.3vw,76px);padding-top:.16em;background:linear-gradient(180deg,#fff 30%,#8f8a88);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:17.5px;font-weight:700;line-height:1.35}
+.sec{padding-top:120px;scroll-margin-top:-56px}
+.head{margin-bottom:38px}
+.head p{color:var(--mut);margin-top:12px;max-width:680px}
 
-/* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.2;border:1px solid transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .3s,border-color .3s}
-.btn-main{background:linear-gradient(180deg,#9b81ff,var(--accent));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 12px 30px -12px rgba(139,109,255,.85)}
-.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--ink)}
-.btn:active{transform:scale(.98)}
-.nav .btn{padding:10px 18px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:8px;font-weight:700;color:#fff;white-space:nowrap;background:var(--btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:filter .2s,background-color .2s}
+.btn.o{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.btn.s{min-height:44px;padding:0 20px;font-size:14.5px}
+.hero .btn:not(.o),header:not(.on) .btn{box-shadow:0 18px 40px -12px rgba(224,31,61,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.bt{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- Шапка ---------- */
+header{position:sticky;top:0;z-index:20;height:var(--header);margin-bottom:calc(-1*var(--header));transition:background-color .25s,box-shadow .25s}
+header.on{background:rgba(7,6,7,.95);box-shadow:0 1px 0 var(--line)}
+header .w{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 30px/1 var(--head);text-transform:uppercase}
+.logo span{color:var(--red-l)}
+nav{display:flex;gap:34px;font-size:15px;font-weight:600}
+nav a{padding:10px 0}
+
+/* ---------- Перший екран ----------
+   --u: 1px макета 1440x900. Зменшується разом із шириною й висотою вікна, тому пропорції не ламаються. */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(transparent 55%,var(--bg) 97%),
+  radial-gradient(min(547px,38vw) 58% at calc(50% + min(288px,20vw)) 42%,rgba(216,20,48,.6),rgba(120,8,26,.33) 45%,transparent 78%),
+  radial-gradient(30% 40% at 8% 100%,rgba(140,10,30,.28),transparent 70%)}
+.stage{position:relative;container-type:inline-size}
+.stage>*{
+  --uw:min(1px,100cqw/1280);
+  --u:min(var(--uw),max(.7*var(--uw),(100svh - 308px)/568));
+  --ws:calc(500*var(--u));
+  --p:var(--u);
+}
+.txt{padding:calc(99px + .82*var(--ws)) 0 50px}
+.word{position:absolute;z-index:1;left:-.014em;top:calc(95px - .05em);padding:.14em .03em 0 0;font-size:var(--ws);line-height:.86;letter-spacing:-.012em;white-space:nowrap;
+  background:linear-gradient(75deg,rgba(7,6,7,.55) 6%,rgba(7,6,7,.2) 38%,transparent 62%),linear-gradient(178deg,#ff3a48 12%,#c8102e 46%,#5b0716 78%,#22060c 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.line,.txt p,.txt .bt{position:relative;z-index:5}
+.line{display:block;font-size:calc(88*var(--u));white-space:nowrap;text-shadow:0 6px 34px rgba(0,0,0,.65)}
+.txt p{margin:20px 0 28px;font-size:17px;color:#dcd8d5;max-width:560px}
+.phone{position:absolute;z-index:3;top:112px;left:calc(832*var(--u) + .45*(100cqw - 1280*var(--u)));width:calc(352*var(--p));transition:transform .5s ease-out}
+.shell{position:relative;padding:calc(11*var(--p));border-radius:calc(52*var(--p));background:linear-gradient(115deg,#5b5558,#1b191b 18%,#0d0c0d 70%,#7a2230);
+  transform:perspective(calc(1700*var(--p))) rotateY(15deg) rotateX(3deg) rotateZ(-4deg);
+  box-shadow:-3px 0 0 #6b1a29,-34px 60px 90px -8px rgba(0,0,0,.95),0 0 110px rgba(255,40,70,.34)}
+.shell img{width:100%;height:auto;border-radius:calc(42*var(--p))}
+.shell::after{content:"";position:absolute;inset:calc(11*var(--p));border-radius:calc(42*var(--p));background:linear-gradient(118deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 24%,transparent 38%)}
+
+/* ---------- Факти ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:solid var(--line);border-width:1px 0}
+.facts li{position:relative;padding:32px 0 32px 30px}
+.facts li:first-child{padding-left:0}
+.facts li+li::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:1px;background:linear-gradient(transparent,rgba(255,64,72,.7),transparent)}
+.facts b{display:block;font:800 clamp(31px,3vw,42px)/1 var(--head);text-transform:uppercase;white-space:nowrap;margin-bottom:6px}
+.facts span{display:block;color:var(--mut);font-size:14.5px;line-height:1.45}
+
+/* ---------- Приклади ---------- */
+.works{display:grid;grid-template:"head more" auto "main main" auto "rest rest" auto/1fr auto;column-gap:32px;align-items:end}
+.works .head{grid-area:head}
+.more{grid-area:more;display:inline-flex;align-items:center;gap:8px;margin-bottom:38px;padding:8px 0 5px;font-weight:700;font-size:15px;border-bottom:1px solid var(--red-l)}
+.more svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.main{grid-area:main;display:grid;grid-template:repeat(2,300px)/1.62fr 1fr;gap:20px}
+.rest{grid-area:rest;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:20px;margin-top:20px}
+.card{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 28px 24px;overflow:hidden;border-radius:14px;box-shadow:0 40px 70px -30px #000;transition:transform .35s var(--ease)}
+.card.big{grid-row:span 2}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:filter .35s}
+.card.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 22%,rgba(7,6,7,.8) 62%,rgba(7,6,7,.98) 82%)}
+.card::after{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.25);pointer-events:none}
+.card>div,.ar{position:relative;z-index:2}
+.card .x{font-size:34px}
+.card p{color:#cfcac7;font-size:15px;line-height:1.45;margin-top:6px}
+.card.big .x{font-size:clamp(46px,4.3vw,62px)}
+.ar{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(40,36,38,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background-color .25s}
+.ar svg{width:18px;height:18px}
+.big .ar{width:58px;height:58px;background:var(--btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.card:focus-visible{outline-offset:3px;border-radius:14px}
+/* Малі картки: скриншот на всю ширину без обрізання, темне тло лише під текстом */
+.small{container-type:inline-size;background:#0b0a0b}
+.small img{bottom:auto;height:auto;aspect-ratio:1440/900;min-height:64%;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+.small>div{flex:1}
+.small>div::before{content:"";position:absolute;z-index:-1;inset:-30px -100vw -40px;background:linear-gradient(transparent,rgba(11,10,11,.95) 28px,#0b0a0b 56px)}
+.small .x{font-size:min(34px,9.2cqw)}
+.small p{padding-right:62px}
+.small .ar{position:absolute;right:28px;bottom:24px}
 @media(hover:hover){
-  .btn:hover{transform:translateY(-2px)}
-  .btn-main:hover{box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 18px 38px -12px rgba(139,109,255,.95)}
-  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+  .small img{filter:brightness(.9)}
+  .small:is(:hover,:focus-visible) img{filter:brightness(1)}
+  .card:hover{transform:translateY(-6px)}
+  .small:hover .ar{background:var(--red)}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.o:hover{background-color:rgba(255,255,255,.14)}
+  nav a:hover,.foot a:hover,.call:hover{color:var(--red-l)}
+  summary:hover{color:#fff}
 }
 
-/* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,10vw,124px) 0 clamp(56px,8vw,100px);background:radial-gradient(440px 220px at 6% 72%,rgba(45,212,170,.08),transparent 70%)}
-.hero::before{content:"";position:absolute;z-index:-1;width:680px;height:680px;top:-300px;right:-200px;border-radius:50%;background:radial-gradient(circle,rgba(139,109,255,.34),transparent 62%);pointer-events:none}
-.hero::after{content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 65% 70% at 75% 15%,#000,transparent 72%);mask-image:radial-gradient(ellipse 65% 70% at 75% 15%,#000,transparent 72%)}
-.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 15px 7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:28px}
-.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--accent2)}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent2);animation:ping 2.2s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
-h1{font-size:clamp(40px,6.6vw,78px);line-height:1.02;font-weight:800;letter-spacing:-.04em;margin-bottom:26px;max-width:880px;text-wrap:balance}
-h1 span{background:linear-gradient(90deg,var(--accent-l),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-.lead{font-size:clamp(16.5px,1.6vw,19px);line-height:1.65;color:var(--muted);max-width:610px;margin-bottom:38px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,76px);max-width:840px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r-lg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.fact{padding:22px 26px}
-.fact+.fact{border-left:1px solid var(--line)}
-.fact b{display:block;font-size:clamp(18px,2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
-.fact span{color:var(--muted);font-size:14px}
+/* ---------- Що буде на сайті ---------- */
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:80px;align-items:start}
+.cap{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.cap li{position:relative;border-top:1px solid var(--line);padding:24px 0 26px 46px}
+.cap svg{position:absolute;left:0;top:25px;width:27px;height:27px;stroke:var(--red-l);fill:none;stroke-width:1.5}
+.cap p,.box p{color:var(--mut);font-size:14.5px;margin-top:4px}
+.box{border-radius:16px;padding:18px 32px;background:linear-gradient(165deg,#1d1a1d,#100f11 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.07),0 50px 80px -30px #000}
+.box h2{font-size:34px;line-height:1;padding:16px 0 20px;background:none;color:var(--ink)}
+.box li{border-top:1px solid var(--line);padding:22px 0}
 
-/* ---------- Section heads ---------- */
-section{padding:clamp(64px,8vw,104px) 0}
-.head{margin-bottom:clamp(32px,4vw,52px);counter-increment:sec}
-.head::before{content:counter(sec,decimal-leading-zero);display:block;margin-bottom:14px;padding-left:28px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--accent2);background:linear-gradient(var(--accent2),var(--accent2)) left center/18px 1.5px no-repeat}
-.head h2{font-size:clamp(30px,4.2vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px;text-wrap:balance}
-.head p{color:var(--muted);max-width:580px;font-size:clamp(15.5px,1.4vw,17px)}
+/* ---------- Як я працюю ---------- */
+.how .head{margin-bottom:64px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 36px}
+.steps li{position:relative;padding-top:128px}
+.steps b{position:absolute;left:-6px;top:-22px;padding-right:12px;font:800 190px/.9 var(--head);background:linear-gradient(180deg,#c8102e,rgba(200,16,46,.06) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps h3{position:relative;font-size:20px}
+.steps p{position:relative;color:var(--mut);font-size:15px;margin-top:8px}
 
-/* ---------- Works ---------- */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.work{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
-.thumb{position:relative;isolation:isolate;overflow:hidden;height:172px;display:grid;place-items:center;padding:26px 28px 6px;text-align:center;font-size:14px;font-weight:800;line-height:1.3;color:#fff;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.3)}
-/* browser-window mockup */
-.thumb::before{content:"";position:absolute;z-index:-1;inset:20px 20px -14px;border-radius:12px;border:1px solid rgba(255,255,255,.24);box-shadow:0 18px 40px -12px rgba(0,0,0,.4);background:
-  radial-gradient(circle at 14px 12px,rgba(255,255,255,.6) 2.6px,transparent 3.2px),
-  radial-gradient(circle at 25px 12px,rgba(255,255,255,.45) 2.6px,transparent 3.2px),
-  radial-gradient(circle at 36px 12px,rgba(255,255,255,.3) 2.6px,transparent 3.2px),
-  linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)) 0 24px/100% 1px no-repeat,
-  rgba(255,255,255,.1);transition:transform .6s var(--ease)}
-.thumb::after{content:"";position:absolute;z-index:-1;left:50%;bottom:30px;width:38%;height:6px;border-radius:3px;background:rgba(255,255,255,.38);box-shadow:0 12px 0 -1px rgba(255,255,255,.18);transform:translateX(-50%)}
-.work-body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
-.work-body h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
-.work-body p{color:var(--muted);font-size:14px;line-height:1.55;flex:1}
-.open{margin-top:16px;align-self:flex-start;color:var(--soft);font-weight:700;font-size:14px;transition:color .3s,transform .4s var(--ease)}
-@media(hover:hover){
-  .work:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.85)}
-  .work:hover .thumb::before{transform:translateY(-5px)}
-  .work:hover .open{color:var(--accent2);transform:translateX(4px)}
-}
+/* ---------- Ціни ---------- */
+.prices{display:grid;grid-template-columns:1fr 1.12fr 1fr;padding-top:24px}
+.price{border-radius:16px;padding:36px 40px 34px;background:linear-gradient(170deg,#19171a,#0f0e10 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07)}
+.price .x{font-size:clamp(42px,3.9vw,56px);margin:12px 0 22px;white-space:nowrap}
+.price small{font-size:.43em}
+.price li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--soft)}
+.price.top{position:relative;z-index:1;margin:-24px -14px;padding:58px 46px 52px;background:radial-gradient(90% 70% at 80% 0,#f0283f,#c8102e 45%,#7d0a1e);box-shadow:0 50px 60px -34px #000,inset 0 1px 0 rgba(255,255,255,.55)}
+.price.top .x{font-size:clamp(50px,5vw,72px)}
+.price.top small{font-size:.34em}
+.price.top li{color:#fff;border-color:rgba(255,255,255,.24)}
+.incl{position:relative;z-index:2;color:var(--soft);max-width:860px;margin-top:64px}
 
-/* ---------- Steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px 30px}
-.step::before{content:"";position:absolute;top:-1px;left:26px;right:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(164,139,255,.7),transparent)}
-.num{display:inline-block;margin-bottom:22px;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#b9a8ff,rgba(139,109,255,.2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.step h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
-.step p{color:var(--muted);font-size:14.5px;line-height:1.6}
-
-/* ---------- Prices ---------- */
-#prices{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.price{position:relative;background:var(--panel-solid);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(28px,3.5vw,42px)}
-.price.top{border-color:transparent;background:linear-gradient(180deg,#1a1631,#121319 70%) padding-box,linear-gradient(160deg,rgba(164,139,255,.95),rgba(45,212,170,.45) 55%,rgba(255,255,255,.08)) border-box;box-shadow:0 40px 90px -45px rgba(139,109,255,.6)}
-.price h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.price .sum{white-space:nowrap;font-size:clamp(26px,2.7vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:14px 0 26px;padding-bottom:26px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.price .sum small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:4px}
-.price ul{list-style:none;display:grid;gap:13px}
-.price li{display:flex;gap:12px;color:var(--soft);font-size:15px;line-height:1.5}
-.price li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:rgba(45,212,170,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232dd4aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E") center/11px no-repeat}
-.incl{margin-top:26px;color:var(--muted);font-size:14px;max-width:760px}
-
-/* ---------- FAQ ---------- */
-.faq{display:grid;gap:12px;max-width:860px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);transition:border-color .3s,background-color .3s}
-details[open]{background:rgba(255,255,255,.05);border-color:var(--line2)}
-summary{cursor:pointer;padding:20px 24px;font-weight:700;font-size:16px;line-height:1.45;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:var(--r-md)}
+/* ---------- Питання ---------- */
+.fw{display:grid;grid-template-columns:1fr 1.55fr;gap:60px;align-items:start}
+details{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:700;font-size:17px;line-height:1.5;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(var(--ink),var(--ink)) center/10px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 10px no-repeat;transition:transform .45s var(--ease),border-color .3s}
-details[open] summary::after{transform:rotate(45deg);border-color:var(--accent)}
-details p{color:var(--muted);padding:0 24px 22px;margin-top:-4px;max-width:740px;animation:faqIn .45s var(--ease)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media(hover:hover){details:hover{border-color:var(--line2)}}
+summary svg{flex:none;width:16px;height:16px;stroke:var(--red-l);stroke-width:2;transition:transform .3s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
 
-/* ---------- CTA ---------- */
-#contact{padding-top:clamp(24px,4vw,40px)}
-.cta{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#1c1642 0%,#13141f 52%,#0c2721 100%);border:1px solid var(--line2);border-radius:32px;padding:clamp(44px,7vw,88px) clamp(22px,5vw,64px);text-align:center}
-.cta::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:50%;top:-330px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,109,255,.45),transparent 65%);pointer-events:none}
-.cta h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px;text-wrap:balance}
-.cta p{color:#c4cad6;max-width:540px;margin:0 auto 34px;font-size:clamp(15.5px,1.4vw,17px)}
-.cta .hero-btns{justify-content:center}
-.cta .phone{margin:28px auto 0;color:#c4cad6;font-size:15px}
-.phone a{color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,.3);transition:border-color .3s}
-.phone a:hover{border-color:#fff}
-footer{padding:8px 0 44px;text-align:center;color:var(--muted);font-size:13.5px}
+/* ---------- Банер ---------- */
+.cta{position:relative;container-type:inline-size;margin-top:130px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,transparent 62%,rgba(28,4,9,.6) 82%),radial-gradient(70% 130% at 30% 78%,#b00d28,#5e0817 46%,#22060b 86%)}
+.glow{border-radius:20px;box-shadow:0 60px 110px -40px rgba(200,16,46,.6)}
+.cta::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);pointer-events:none}
+.cta-in{position:relative;min-height:556px;padding:50px 62px 66px}
+.cta h2{font-size:7.19cqw;padding-top:.04em;background:none;color:#fff;white-space:nowrap}
+.cta h2 span{display:block;width:max-content;margin:-.02em 0 0 -.02em;padding:.13em .03em 0 0;font-size:29.4cqw;line-height:.86;letter-spacing:-.012em;background:linear-gradient(178deg,#ff5561 22%,#e01f3d 48%,#a30f28 78%,#7c0b1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.say{position:absolute;right:48px;bottom:58px;width:372px}
+.say p{font-size:17.5px}
+.say .bt{margin:26px 0 20px;flex-wrap:nowrap}
+.say .btn{padding:0 18px;font-size:15px}
+.say .btn:not(.o){background:#fff;color:#111;box-shadow:0 20px 40px -14px #000}
+.call{display:inline-block;padding:4px 0;font-weight:700;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:44px;padding-bottom:52px;color:var(--mut);font-size:14.5px}
 
-/* ---------- Mobile bar ---------- */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(14,15,20,.84);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.bar a{padding:10px 4px 11px;text-align:center;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
-.bar a:active{background:rgba(255,255,255,.06)}
-.bar svg{width:21px;height:21px}
-.bar .call{color:var(--accent2)} .bar .vb{color:#b3a2ff} .bar .tg{color:#5ec2f2}
+/* ---------- Нижня панель (телефон) ---------- */
+.bar{display:none}
 
-/* ---------- Scroll reveal (class added by JS) ---------- */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.reveal.in{opacity:1;transform:none}
+@media(min-width:1101px) and (max-width:1439px){
+  .main{grid-template-rows:repeat(2,340px)}
+  .rest{grid-auto-rows:340px}
+}
 
-/* ---------- Responsive ---------- */
-@media(max-width:960px){
-  .works{grid-template-columns:1fr 1fr;gap:16px}
-  .work:first-child{grid-column:1/-1}
+/* ---------- Планшет ---------- */
+@media(max-width:1100px){
+  :root{--pad:40px}
+  .sec{padding-top:100px}
+  .phone{left:calc(880*var(--u) + .4*(100cqw - 1280*var(--u)))}
+  .main{grid-template:420px 310px/1fr 1fr}
+  .card.big{grid-area:auto/span 2}
+  .rest{grid-template-columns:1fr 1fr;grid-auto-rows:310px}
+  .two{grid-template-columns:1fr;gap:56px}
+  .box ul{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line)}
+  .box li{border:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .price{padding:32px 26px 28px}
+  .price.top{padding:52px 32px 48px}
+  .fw{grid-template-columns:1fr;gap:28px}
+  .cta{margin-top:100px}
+  .cta-in{min-height:0;padding:40px 44px 44px}
+  .cta h2{font-size:9.4cqw}
+  .cta h2 span{font-size:39cqw}
+  .say{position:static;width:auto;margin-top:28px;display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+  .say p{grid-row:span 2}
+  .say .bt{margin:0 0 12px}
 }
 @media(max-width:900px){
-  .menu{display:none}
-  .nav{height:62px}
-  .facts{grid-template-columns:1fr}
-  .fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 20px}
-  .fact+.fact{border-left:0;border-top:1px solid var(--line)}
-  .fact b{font-size:17px;white-space:nowrap}
-  .fact span{text-align:right}
-  .steps{grid-template-columns:1fr 1fr;gap:14px}
-  .prices{grid-template-columns:1fr;gap:16px}
-  .bar{display:grid}
+  .main{grid-template-rows:420px 376px}
+  .rest{grid-auto-rows:376px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts li{padding:22px 0 22px 24px}
+  .facts li:nth-child(odd){padding-left:0}
+  .facts li:nth-child(odd)::before{display:none}
+  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
+  .prices{grid-template-columns:1fr;gap:16px;padding-top:0}
+  .price,.price.top{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto 1fr;column-gap:32px;padding:32px 36px}
+  .price ul{grid-area:1/2/3}
+  .price li:first-child{border-top:0;padding-top:0}
+  .price .x{font-size:50px;margin-bottom:0}
+  .price.top{margin:0 -14px;padding:46px 50px}
+  .price.top .x{font-size:58px}
+  .incl{margin-top:36px}
+  .txt p{max-width:min(430px,60cqw)}
+  .say{display:block}
+  .say p{max-width:520px}
+  .say .bt{margin:22px 0 14px}
 }
-@media(max-width:600px){
-  .steps{grid-template-columns:1fr}
-  .num{font-size:40px;margin-bottom:16px}
+
+/* ---------- Телефон ---------- */
+@media(max-width:700px){
+  :root{--pad:18px;--header:66px;--bar:calc(66px + env(safe-area-inset-bottom))}
+  nav{display:none}
+  .sec{padding-top:78px}
+  .head,.more{margin-bottom:24px}
+  .btn{min-height:52px}
+
+  .hero{background:radial-gradient(75% 46% at 62% 38%,rgba(216,20,48,.6),rgba(120,8,26,.32) 50%,transparent 85%)}
+  .stage>*{--ws:60.7cqw;--p:calc(100cqw/622)}
+  .txt{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh - 66px,860px);padding:calc(70px + .82*var(--ws) + 100px) 0 20px}
+  .word{top:calc(70px - .05em);background-image:linear-gradient(178deg,#ff3a48 12%,#c8102e 46%,#5b0716 88%,#3a0610)}
+  .phone{top:calc(70px + .64*var(--ws));left:29.4cqw}
+  .shell{box-shadow:-2px 0 0 #6b1a29,-12px 24px 36px rgba(0,0,0,.8),0 0 50px rgba(255,40,70,.3)}
+  .fade{position:absolute;z-index:4;left:calc(-1*var(--pad));right:calc(-1*var(--pad));bottom:0;height:485px;background:linear-gradient(transparent,rgba(7,6,7,.85) 120px,var(--bg) 175px)}
+  .line{font-size:min(14.2cqw,88px)}
+  .txt p{margin:12px 0 18px;max-width:470px;font-size:16px}
+  .txt .bt,.say .bt{flex-direction:column;gap:10px}
+
+  .facts li{padding:20px 0 20px 16px}
+  .facts b{font-size:clamp(28px,8vw,34px)}
+  .facts span{font-size:14px}
+
+  .works{grid-template:"head" auto "main" auto "more" auto "rest" auto/minmax(0,1fr)}
+  .main{grid-template:330px 330px 330px/1fr;gap:14px}
+  .card{padding:0 20px 18px}
+  .card.big{grid-area:auto}
+  .small .ar{right:20px;bottom:18px}
+  .card.big .x{font-size:46px}
+  .card.big img{object-position:12% top}
+  .rest{grid-template-columns:1fr;grid-auto-rows:330px;gap:14px;margin-top:14px}
+  .more{justify-content:center;min-height:52px;margin:14px 0 0;border:0;border-radius:8px;font-size:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+
+  .two{gap:34px}
+  .cap{grid-template-columns:1fr}
+  .cap li{padding:19px 0 20px 44px}
+  .cap svg{top:20px}
+  .box{padding:8px 22px 12px}
+  .box ul{display:block;border:0}
+  .box li{border-top:1px solid var(--line);padding:20px 0}
+
+  .how .head{margin-bottom:34px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:12px 0 0 98px;min-height:104px}
+  .steps b{font-size:124px;left:-4px;top:-2px}
+
+  .price,.price.top{display:block;margin:0;padding:28px 24px 22px}
+  .price .x{font-size:clamp(44px,12.8vw,52px);margin-bottom:22px}
+  .price li:first-child{border-top:1px solid var(--line);padding-top:11px}
+  .price.top{padding:36px 24px 30px;box-shadow:0 30px 40px -24px #000,inset 0 1px 0 rgba(255,255,255,.5)}
+  .price.top li:first-child{border-color:rgba(255,255,255,.24)}
+  .price.top .x{font-size:clamp(52px,15.4vw,64px)}
+  .incl{margin-top:28px}
+  details p{padding-right:0}
+
+  .cta{margin-top:78px;background:linear-gradient(transparent 34%,rgba(28,4,9,.7) 58%),radial-gradient(120% 60% at 45% 42%,#b00d28,#5e0817 55%,#22060b)}
+  .glow{box-shadow:0 30px 50px -30px rgba(200,16,46,.5)}
+  .cta-in{padding:28px 22px 26px}
+  .cta h2{font-size:13.8cqw}
+  .cta h2 span{font-size:43.4cqw}
+  .say{margin-top:24px}
+  .say p{font-size:16.5px}
+  .say .bt{margin:20px 0 14px}
+  .call{display:block;text-align:center}
+  .foot{display:grid;padding-top:30px;padding-bottom:36px}
+
+  .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:#100e10;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease-out,visibility .25s}
+  .bar a{display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;font-weight:600;line-height:1.3}
+  .bar a+a{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)}
+  .bar a:focus-visible{outline-offset:-4px}
+  .bar svg{width:22px;height:22px;stroke:var(--red-l);fill:none;stroke-width:1.8}
+  /* Панель відступає, коли опиняється над кнопками сторінки */
+  .bar.away:not(:focus-within){transform:translateY(100%);visibility:hidden}
 }
-@media(max-width:520px){
-  .wrap{padding:0 18px}
-  .works{grid-template-columns:1fr}
-  .thumb{height:156px}
-  .hero-btns .btn{flex:1 1 100%}
-  .cta{border-radius:24px}
-  summary{padding:18px 20px}
-  details p{padding:0 20px 20px}
+
+/* Невисокий екран телефона: кнопки в ряд, щоб обидві були над нижньою панеллю */
+@media(max-width:700px) and (max-height:760px){
+  .txt{padding-top:calc(70px + .82*var(--ws) + 30px);padding-bottom:16px}
+  .phone{top:calc(70px + .56*var(--ws))}
+  .fade{height:390px;background:linear-gradient(transparent,rgba(7,6,7,.85) 85px,var(--bg) 130px)}
+  .txt .bt{flex-flow:row nowrap;gap:8px}
+  .txt .btn{flex:1 1 auto;min-height:50px;padding:0 10px;font-size:min(14.5px,3.75vw)}
 }
-@media(min-width:901px){body{padding-bottom:0}}
+
+/* ---------- Рух ---------- */
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .reveal{opacity:0;translate:0 18px}
+  .reveal.in{opacity:1;translate:0 0;transition:opacity .6s var(--ease) var(--d,0s),translate .6s var(--ease) var(--d,0s),transform .35s var(--ease)}
+  details[open] p{animation:show .3s ease-out}
+  .shell{animation:rise .9s var(--ease) both}
+  @keyframes show{from{opacity:0;translate:0 -6px}}
+  @keyframes rise{from{opacity:0;translate:0 26px}}
+}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .card:hover{transform:none}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
-    <a href="#" class="logo"><span class="mark">З</span>Захар</a>
-    <nav class="menu">
+  <div class="w">
+    <a href="#top" class="logo">Захар<span>.</span></a>
+    <nav aria-label="Головне меню">
       <a href="#works">Приклади</a>
       <a href="#how">Як працюю</a>
       <a href="#prices">Ціни</a>
       <a href="#faq">Питання</a>
     </nav>
-    <a href="#contact" class="btn btn-main">Написати</a>
+    <a href="#contact" class="btn s">Написати</a>
   </div>
 </header>
 
+<main id="top">
 <section class="hero">
-  <div class="wrap">
-    <div class="pill"><span class="dot"></span>Приймаю нові замовлення</div>
-    <h1>Сайт для вашого бізнесу <span>від 2 днів</span></h1>
-    <p class="lead">Мене звати Захар. Роблю сучасні сайти для СТО, ветклінік, салонів краси, кав'ярень і садиб. Спочатку безкоштовно показую макет головної сторінки, і тільки після вашого «так» беруся за весь сайт.</p>
-    <div class="hero-btns">
-      <a href="#works" class="btn btn-main">Подивитися приклади</a>
-      <a href="#contact" class="btn btn-ghost">Обговорити сайт</a>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>від 3 000 грн</b><span>за сайт, домен окремо</span></div>
-      <div class="fact"><b>Безкоштовно</b><span>макет під ваш бізнес</span></div>
-      <div class="fact"><b>0 грн / міс</b><span>за хостинг</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="works">
-  <div class="wrap">
-    <div class="head">
-      <h2>Приклади робіт</h2>
-      <p>Демо-сайти для різних ніш. Відкрийте з телефона: саме так їх побачать ваші клієнти.</p>
-    </div>
-    <div class="works">
-      <a class="work" href="https://streetcat-studio.github.io/demo-vikna-rozrahunok/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#312e81,#818cf8)">Калькулятор</div><div class="work-body"><h3>Розрахунок ціни онлайн</h3><p>Клієнт обирає вікно, вводить розміри й одразу бачить орієнтовну ціну.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-sto/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#1f2937,#ef4444)">СТО</div><div class="work-body"><h3>Автосервіс</h3><p>Послуги з цінами, запис у Viber, графік і карта.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-vet/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#0ea5e9,#22c55e)">Ветклініка</div><div class="work-body"><h3>Ветеринарна клініка</h3><p>Послуги, лікарі, запис на прийом.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-dent/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#0e9aa7,#0a6d77)">Стоматологія</div><div class="work-body"><h3>Стоматологія</h3><p>Прайс, лікарі, безкоштовна консультація.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-beauty/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#e7c4c0,#b5838d)">Салон краси</div><div class="work-body"><h3>Салон краси</h3><p>Послуги, прайс, майстри, онлайн-запис.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-sadyba/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#365314,#a16207)">Садиба</div><div class="work-body"><h3>Садиба / готель</h3><p>Номери з цінами, фото, бронювання без комісії.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-CofferinoCup.io/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#78350f,#d97706)">Кав'ярня</div><div class="work-body"><h3>Кав'ярня</h3><p>Меню з цінами, атмосфера, адреса.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/demo-lypa-project.io/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#166534,#84cc16)">Кав'ярня «Липа»</div><div class="work-body"><h3>Кав'ярня, інший стиль</h3><p>Ще один варіант дизайну для закладу.</p><span class="open">Відкрити →</span></div></a>
-      <a class="work" href="https://zahandr543-web.github.io/simeyna-demo/" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#9a3412,#fbbf24)">Пекарня</div><div class="work-body"><h3>Пекарня</h3><p>Асортимент, ціни, замовлення.</p><span class="open">Відкрити →</span></div></a>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="head">
-      <h2>Як я працюю</h2>
-      <p>Спершу безкоштовний макет, потім ваше рішення.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Подобається, погоджуємо обсяг і ціну. Ні, ви нічого не винні.</p></div>
-      <div class="step"><div class="num">2</div><h3>Збираю інформацію</h3><p>Більшість беру з вашого Google і Instagram. Від вас тільки перевірити і дати фото, якщо треба.</p></div>
-      <div class="step"><div class="num">3</div><h3>Роблю весь сайт</h3><p>Візитка готова за 2–3 дні, розширений сайт до 10 днів після отримання матеріалів. Надсилаю посилання, ви перевіряєте все з телефона і компʼютера. Правки в межах погодженого обсягу вношу без обмежень.</p></div>
-      <div class="step"><div class="num">4</div><h3>Оплата і запуск</h3><p>Візитку оплачуєте на картку, коли перевірили готовий сайт. Для розширеного сайту й каталогу: 30% після згоди на макет і ціну, решта після перевірки. Потім підключаю домен.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="prices">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ціни</h2>
-      <p>Точну ціну називаю після короткої розмови. Якість однакова, залежить лише обсяг.</p>
-    </div>
-    <div class="prices">
-      <div class="price">
-        <h3>Сайт-візитка</h3>
-        <div class="sum">3 000–4 000 <small>грн</small></div>
-        <ul>
-          <li>Одна сторінка: про вас, послуги з цінами, фото</li>
-          <li>Відгуки, графік, адреса з картою</li>
-          <li>Кнопки «Подзвонити», Viber, Telegram</li>
-          <li>Зручно з телефона</li>
-          <li>Без передоплати</li>
-        </ul>
-      </div>
-      <div class="price top">
-        <h3>Розширений сайт</h3>
-        <div class="sum">5 000–7 000 <small>грн</small></div>
-        <ul>
-          <li>Усе з візитки</li>
-          <li>Кілька сторінок або великий прайс</li>
-          <li>Галерея номерів, робіт чи меню</li>
-          <li>Форма заявки з повідомленням вам у Telegram</li>
-          <li>30% після згоди на макет, решта після готового сайту</li>
-        </ul>
-      </div>
-      <div class="price">
-        <h3>Сайт із каталогом</h3>
-        <div class="sum">Індивідуально</div>
-        <ul>
-          <li>Товари з фото, описом і цінами</li>
-          <li>Поділ за категоріями чи виробниками</li>
-          <li>Товари оновлюю я або ви самі через адмінку</li>
-          <li>Ціна залежить від кількості товарів</li>
-          <li>30% після згоди на макет, решта після готового сайту</li>
-        </ul>
+  <div class="w"><div class="stage">
+    <div class="phone" id="phone"><div class="shell"><img src="img/demos/beauty-mobile.webp" srcset="img/demos/beauty-mobile.webp 390w, img/demos/beauty-mobile-2x.webp 780w" sizes="(max-width:700px) 50vw, 330px" width="390" height="844" alt="Приклад: сайт салону краси на телефоні" fetchpriority="high"></div></div>
+    <div class="fade"></div>
+    <div class="txt">
+      <h1><span class="word">Сайт</span> <span class="line">для вашого бізнесу <br>від 2 днів</span></h1>
+      <p>Мене звати Захар. Роблю сайти для СТО, клінік, салонів, кав'ярень і садиб. Спочатку безкоштовний макет, і тільки після вашого «так» беруся за весь сайт.</p>
+      <div class="bt">
+        <a href="#works" class="btn">Подивитися приклади</a>
+        <a href="#contact" class="btn o">Обговорити сайт</a>
       </div>
     </div>
-    <p class="incl">Домен оплачується окремо. Ви реєструєте його на себе, тож адреса сайту належить вам, а я допоможу з реєстрацією і підключу. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
-  </div>
+  </div></div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="head"><h2>Часті питання</h2></div>
-    <div class="faq">
-      <details><summary>Навіщо сайт, якщо є Instagram?</summary><p>Багато людей шукають послуги через Google. Без сайту там видно тільки адресу й телефон, а на сайті клієнт одразу бачить ціни, фото і може записатися в один клік.</p></details>
-      <details><summary>Чи треба платити щомісяця?</summary><p>Ні. Хостинг безкоштовний. Окремо платите лише за домен, раз на рік. Я нагадаю, коли його час продовжити.</p></details>
-      <details><summary>Що таке домен і чому він окремо?</summary><p>Це адреса вашого сайту, наприклад nazva.com.ua. Ви реєструєте її на себе, тому вона належить вам, а не мені. Я підкажу, де зареєструвати, і сам усе підключу.</p></details>
-      <details><summary>Як відбувається оплата?</summary><p>На картку. Візитку оплачуєте повністю після перевірки готового сайту. Для розширеного сайту й каталогу 30% передоплати після того, як ви погодили макет і ціну, решту 70% після перевірки готового сайту.</p></details>
-      <details><summary>Що потрібно від мене?</summary><p>Небагато: перевірити тексти, дати кілька фото і прайс. Решту я зберу з вашого Google та Instagram.</p></details>
-      <details><summary>А якщо результат не сподобається?</summary><p>Спершу ви бачите безкоштовний макет і лише потім вирішуєте, чи працювати далі. Після цього вношу правки в межах погодженого обсягу, доки вас усе не влаштує.</p></details>
-      <details><summary>Чи буде сайт видно в Google?</summary><p>Так. Налаштую, щоб Google його знайшов, і допоможу додати посилання у ваш профіль на картах.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="cta">
-      <h2>Обговоримо ваш сайт?</h2>
-      <p>Напишіть назву бізнесу, і я зроблю безкоштовний макет, щоб ви побачили, як це виглядатиме.</p>
-      <div class="hero-btns">
-        <a class="btn btn-main" href="viber://chat?number=%2B380688254047">Написати у Viber</a>
-        <a class="btn btn-ghost" href="https://t.me/streetcatspecial" target="_blank" rel="noopener">Написати в Telegram</a>
-      </div>
-      <p class="phone">Або подзвоніть: <a href="tel:+380688254047">+380 68 825 40 47</a></p>
-    </div>
-  </div>
-</section>
-
-<footer>© Захар. Сайти для малого бізнесу.</footer>
-
-<div class="bar">
-  <a class="call" href="tel:+380688254047"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Дзвінок</a>
-  <a class="vb" href="viber://chat?number=%2B380688254047"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Viber</a>
-  <a class="tg" href="https://t.me/streetcatspecial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>Telegram</a>
+<div class="w">
+  <ul class="facts">
+    <li><b>від 3 000 грн</b><span>за сайт, домен окремо</span></li>
+    <li><b>Безкоштовно</b><span>макет під ваш бізнес</span></li>
+    <li><b>0 грн / міс</b><span>за хостинг</span></li>
+    <li><b>1 місяць</b><span>дрібні правки безкоштовно</span></li>
+  </ul>
 </div>
+
+<section id="works" class="sec w"><div class="works">
+  <div class="head">
+    <h2>Приклади робіт</h2>
+    <p>Демо-сайти для різних ніш. Відкрийте з телефона: саме так їх побачать ваші клієнти.</p>
+  </div>
+  <div class="main">
+    <a class="card big" href="https://zahandr543-web.github.io/demo-sto/" target="_blank" rel="noopener">
+      <img src="img/demos/sto-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Автосервіс</h3><p>Послуги з цінами, запис у Viber, графік і карта.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://streetcat-studio.github.io/demo-vikna-rozrahunok/" target="_blank" rel="noopener">
+      <img src="img/demos/vikna-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Розрахунок ціни онлайн</h3><p>Клієнт обирає вікно, вводить розміри й одразу бачить орієнтовну ціну.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/demo-vet/" target="_blank" rel="noopener">
+      <img src="img/demos/vet-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Ветеринарна клініка</h3><p>Послуги, лікарі, запис на прийом.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+  </div>
+  <button class="more" id="more" type="button" aria-expanded="true" aria-controls="rest" hidden><span>Усі 9 прикладів</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></button>
+  <div class="rest" id="rest">
+    <a class="card small" href="https://zahandr543-web.github.io/demo-dent/" target="_blank" rel="noopener">
+      <img src="img/demos/dent-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Стоматологія</h3><p>Прайс, лікарі, безкоштовна консультація.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/demo-beauty/" target="_blank" rel="noopener">
+      <img src="img/demos/beauty-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Салон краси</h3><p>Послуги, прайс, майстри, онлайн-запис.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/demo-sadyba/" target="_blank" rel="noopener">
+      <img src="img/demos/sadyba-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Садиба / готель</h3><p>Номери з цінами, бронювання без комісії.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/simeyna-demo/" target="_blank" rel="noopener">
+      <img src="img/demos/bakery-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Пекарня</h3><p>Асортимент, адреси пекарень, вакансії.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/demo-CofferinoCup.io/" target="_blank" rel="noopener">
+      <img src="img/demos/coffee-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Кав'ярня</h3><p>Меню з цінами, графік і адреса.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+    <a class="card small" href="https://zahandr543-web.github.io/demo-lypa-project.io/" target="_blank" rel="noopener">
+      <img src="img/demos/lypa-desktop.webp" width="1440" height="900" alt="" loading="lazy">
+      <div><h3 class="x">Кав'ярня, інший стиль</h3><p>Ще один варіант дизайну для закладу.</p></div>
+      <span class="ar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg><span class="sr">Відкрити в новій вкладці</span></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="sec w two">
+  <div>
+    <div class="head"><h2>Що буде на сайті</h2></div>
+    <ul class="cap">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>Послуги з цінами</h3><p>Клієнт одразу бачить, що ви робите і скільки це коштує.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Дзвінок в один дотик</h3><p>Кнопки «Подзвонити», Viber і Telegram.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Графік і карта</h3><p>Адреса, години роботи й маршрут до вас.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><h3>Зручно з телефона</h3><p>Великий текст і кнопки, нічого не треба збільшувати.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg><h3>Заявки в Telegram</h3><p>У розширеному сайті: заявка одразу приходить вам.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><h3>Видно в Google</h3><p>Налаштую, щоб Google знайшов ваш сайт.</p></li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Домен і хостинг</h2>
+    <ul>
+      <li><h3>Домен належить вам</h3><p>Реєструєте на себе, я допоможу й підключу.</p></li>
+      <li><h3>Хостинг безкоштовний</h3><p>Щомісяця платити не треба.</p></li>
+      <li><h3>Нагадаю про продовження</h3><p>Домен оплачується раз на рік.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" class="sec w how">
+  <div class="head">
+    <h2>Як я працюю</h2>
+    <p>Спершу безкоштовний макет, потім ваше рішення.</p>
+  </div>
+  <ol class="steps">
+    <li><b aria-hidden="true">1</b><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Подобається, погоджуємо обсяг і ціну. Ні, ви нічого не винні.</p></li>
+    <li><b aria-hidden="true">2</b><h3>Збираю інформацію</h3><p>Більшість беру з вашого Google і Instagram. Від вас тільки перевірити і дати фото, якщо треба.</p></li>
+    <li><b aria-hidden="true">3</b><h3>Роблю весь сайт</h3><p>Візитка готова за 2–3 дні, розширений сайт до 10 днів після отримання матеріалів. Надсилаю посилання, ви перевіряєте все з телефона і компʼютера. Правки в межах погодженого обсягу вношу без обмежень.</p></li>
+    <li><b aria-hidden="true">4</b><h3>Оплата і запуск</h3><p>Візитку оплачуєте на картку, коли перевірили готовий сайт. Для розширеного сайту й каталогу: 30% після згоди на макет і ціну, решта після перевірки. Потім підключаю домен.</p></li>
+  </ol>
+</section>
+
+<section id="prices" class="sec w">
+  <div class="head">
+    <h2>Ціни</h2>
+    <p>Точну ціну називаю після короткої розмови. Якість однакова, залежить лише обсяг.</p>
+  </div>
+  <div class="prices">
+    <div class="price">
+      <h3>Сайт-візитка</h3>
+      <div class="x">3 000–4 000 <small>грн</small></div>
+      <ul>
+        <li>Одна сторінка: про вас, послуги з цінами, фото</li>
+        <li>Відгуки, графік, адреса з картою</li>
+        <li>Кнопки «Подзвонити», Viber, Telegram</li>
+        <li>Зручно з телефона</li>
+        <li>Без передоплати</li>
+      </ul>
+    </div>
+    <div class="price top">
+      <h3>Розширений сайт</h3>
+      <div class="x">5 000–7 000 <small>грн</small></div>
+      <ul>
+        <li>Усе з візитки</li>
+        <li>Кілька сторінок або великий прайс</li>
+        <li>Галерея номерів, робіт чи меню</li>
+        <li>Форма заявки з повідомленням вам у Telegram</li>
+        <li>30% після згоди на макет, решта після готового сайту</li>
+      </ul>
+    </div>
+    <div class="price">
+      <h3>Сайт із каталогом</h3>
+      <div class="x">Індивідуально</div>
+      <ul>
+        <li>Товари з фото, описом і цінами</li>
+        <li>Поділ за категоріями чи виробниками</li>
+        <li>Товари оновлюю я або ви самі через адмінку</li>
+        <li>Ціна залежить від кількості товарів</li>
+        <li>30% після згоди на макет, решта після готового сайту</li>
+      </ul>
+    </div>
+  </div>
+  <p class="incl">Домен оплачується окремо. Ви реєструєте його на себе, тож адреса сайту належить вам, а я допоможу з реєстрацією і підключу. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
+</section>
+
+<section id="faq" class="sec w fw">
+  <h2>Часті питання</h2>
+  <div class="faq">
+    <details><summary>Навіщо сайт, якщо є Instagram?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Багато людей шукають послуги через Google. Без сайту там видно тільки адресу й телефон, а на сайті клієнт одразу бачить ціни, фото і може записатися в один клік.</p></details>
+    <details><summary>Чи треба платити щомісяця?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Ні. Хостинг безкоштовний. Окремо платите лише за домен, раз на рік. Я нагадаю, коли його час продовжити.</p></details>
+    <details><summary>Що таке домен і чому він окремо?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Це адреса вашого сайту, наприклад nazva.com.ua. Ви реєструєте її на себе, тому вона належить вам, а не мені. Я підкажу, де зареєструвати, і сам усе підключу.</p></details>
+    <details><summary>Як відбувається оплата?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>На картку. Візитку оплачуєте повністю після перевірки готового сайту. Для розширеного сайту й каталогу 30% передоплати після того, як ви погодили макет і ціну, решту 70% після перевірки готового сайту.</p></details>
+    <details><summary>Що потрібно від мене?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Небагато: перевірити тексти, дати кілька фото і прайс. Решту я зберу з вашого Google та Instagram.</p></details>
+    <details><summary>А якщо результат не сподобається?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Спершу ви бачите безкоштовний макет і лише потім вирішуєте, чи працювати далі. Після цього вношу правки в межах погодженого обсягу, доки вас усе не влаштує.</p></details>
+    <details><summary>Чи буде сайт видно в Google?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary><p>Так. Налаштую, щоб Google його знайшов, і допоможу додати посилання у ваш профіль на картах.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="w"><div class="glow"><div class="cta"><div class="cta-in">
+  <h2>Обговоримо ваш <span>сайт?</span></h2>
+  <div class="say">
+    <p>Напишіть назву бізнесу, і я зроблю безкоштовний макет, щоб ви побачили, як це виглядатиме.</p>
+    <div class="bt">
+      <a class="btn" href="viber://chat?number=%2B380688254047">Написати у Viber</a>
+      <a class="btn o" href="https://t.me/streetcatspecial" target="_blank" rel="noopener">Написати в Telegram</a>
+    </div>
+    <a class="call" href="tel:+380688254047">Або подзвоніть: +380 68 825 40 47</a>
+  </div>
+</div></div></div></section>
+</main>
+
+<footer class="w foot"><span>© Захар. Сайти для малого бізнесу.</span><a href="tel:+380688254047">+380 68 825 40 47</a></footer>
+
+<div class="bar" id="bar">
+  <a href="tel:+380688254047"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Дзвінок</a>
+  <a href="viber://chat?number=%2B380688254047"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Viber</a>
+  <a href="https://t.me/streetcatspecial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>Telegram</a>
+</div>
+
 <script>
 (function(){
-  var h=document.querySelector('header');
-  function onScroll(){h.classList.toggle('scrolled',window.scrollY>8)}
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var t=e.target;io.unobserve(t);t.classList.add('in');
-      t.addEventListener('transitionend',function done(ev){
-        if(ev.target!==t||ev.propertyName!=='opacity')return;
-        t.classList.remove('reveal','in');t.style.removeProperty('--d');
-        t.removeEventListener('transitionend',done);
-      });
-    });
-  },{rootMargin:'0px 0px -6% 0px',threshold:.08});
-  document.querySelectorAll('.hero .wrap > *, .head, .work, .step, .price, .incl, details, .cta').forEach(function(el){
-    var i=Array.prototype.indexOf.call(el.parentElement.children,el);
-    el.style.setProperty('--d',(Math.min(i,4)*0.08)+'s');
-    el.classList.add('reveal');io.observe(el);
+  var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var calm=matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Шапка отримує темне тло після прокрутки
+  var header=$('header');
+  function onScroll(){header.classList.toggle('on',scrollY>8)}
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  // «Усі 9 прикладів»: без JavaScript усі картки просто видно
+  var more=$('#more'), rest=$('#rest'), label=more.firstElementChild, openText=label.textContent;
+  function setOpen(open){
+    rest.hidden=!open;
+    more.setAttribute('aria-expanded',open);
+    label.textContent=open?'Згорнути':openText;
+  }
+  more.hidden=false;setOpen(false);
+  more.addEventListener('click',function(){
+    var open=rest.hidden;setOpen(open);
+    if(open)rest.firstElementChild.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
   });
+
+  if(!('IntersectionObserver' in window))return;
+
+  // Нижня панель ховається, поки під нею опиняються кнопки сторінки
+  var bar=$('#bar'), keep=all('main .bt, #more, .call'), under=new Set(), io;
+  function watch(){
+    if(io)io.disconnect();
+    under.clear();bar.classList.remove('away');
+    if(!bar.offsetHeight)return;
+    io=new IntersectionObserver(function(list){
+      list.forEach(function(e){under[e.isIntersecting?'add':'delete'](e.target)});
+      bar.classList.toggle('away',under.size>0);
+    },{rootMargin:-(innerHeight-bar.offsetHeight-6)+'px 0px 0px 0px'});
+    keep.forEach(function(el){io.observe(el)});
+  }
+  watch();addEventListener('resize',watch);
+
+  if(calm.matches)return;
+
+  // Плавна поява блоків
+  var show=new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if(!e.isIntersecting)return;
+      show.unobserve(e.target);e.target.classList.add('in');
+      setTimeout(function(){e.target.classList.remove('reveal','in')},1100);
+    });
+  },{rootMargin:'99999px 0px -6% 0px',threshold:.05}); // верхній запас: блоки, які швидко прогорнули, теж з'являються
+  all('.facts li,.head,.card,.cap li,.box,.steps li,.price,.incl,.fw h2,details,.cta').forEach(function(el){
+    el.style.setProperty('--d',Math.min([].indexOf.call(el.parentElement.children,el),3)*.07+'s');
+    el.classList.add('reveal');show.observe(el);
+  });
+
+  // Телефон ледь зсувається за мишкою
+  var hero=$('.hero'), phone=$('#phone');
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    hero.addEventListener('pointermove',function(e){
+      if(calm.matches)return;
+      var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+      phone.style.transform='translate3d('+(x*20).toFixed(1)+'px,'+(y*14).toFixed(1)+'px,0)';
+    },{passive:true});
+    hero.addEventListener('pointerleave',function(){phone.style.transform=''});
+  }
 })();
 </script>
 </body>

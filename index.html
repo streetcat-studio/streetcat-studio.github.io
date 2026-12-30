@@ -70,6 +70,7 @@ header .w{height:100%;display:flex;align-items:center;justify-content:space-betw
 .logo span{color:var(--red-l)}
 nav{display:flex;gap:34px;font-size:15px;font-weight:600}
 nav a{padding:10px 0}
+.burger{display:none}
 
 /* ---------- Перший екран ----------
    --u: 1px макета 1440x900. Зменшується разом із шириною й висотою вікна, тому пропорції не ламаються. */
@@ -86,7 +87,7 @@ nav a{padding:10px 0}
 }
 .txt{padding:calc(99px + .82*var(--ws)) 0 50px}
 .word{position:absolute;z-index:1;left:-.014em;top:calc(95px - .05em);padding:.14em .03em 0 0;font-size:var(--ws);line-height:.86;letter-spacing:-.012em;white-space:nowrap;
-  background:linear-gradient(75deg,rgba(7,6,7,.55) 6%,rgba(7,6,7,.2) 38%,transparent 62%),linear-gradient(178deg,#ff3a48 12%,#c8102e 46%,#5b0716 78%,#22060c 96%);
+  background:linear-gradient(75deg,rgba(7,6,7,.2) 6%,transparent 38%),linear-gradient(178deg,#ff4a56 12%,#e8243f 46%,#d81c38 78%,#cf1a35 96%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .line,.txt p,.txt .bt{position:relative;z-index:5}
 .line{display:block;font-size:calc(88*var(--u));white-space:nowrap;text-shadow:0 6px 34px rgba(0,0,0,.65)}
@@ -191,13 +192,18 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
 .cta::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);pointer-events:none}
 .cta-in{position:relative;min-height:556px;padding:50px 62px 66px}
 .cta h2{font-size:7.19cqw;padding-top:.04em;background:none;color:#fff;white-space:nowrap}
-.cta h2 span{display:block;width:max-content;margin:-.02em 0 0 -.02em;padding:.13em .03em 0 0;font-size:29.4cqw;line-height:.86;letter-spacing:-.012em;background:linear-gradient(178deg,#ff5561 22%,#e01f3d 48%,#a30f28 78%,#7c0b1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta h2 span{display:block;width:max-content;margin:-.02em 0 0 -.02em;padding:.13em .03em 0 0;font-size:29.4cqw;line-height:.86;letter-spacing:-.012em;background:linear-gradient(178deg,#ff5561 22%,#ff6973 48%,#ff858d 78%,#ff9299);-webkit-background-clip:text;background-clip:text;color:transparent}
 .say{position:absolute;right:48px;bottom:58px;width:372px}
 .say p{font-size:17.5px}
 .say .bt{margin:26px 0 20px;flex-wrap:nowrap}
 .say .btn{padding:0 18px;font-size:15px}
 .say .btn:not(.o){background:#fff;color:#111;box-shadow:0 20px 40px -14px #000}
 .call{display:inline-block;padding:4px 0;font-weight:700;white-space:nowrap}
+.copy{display:none}
+@media(hover:hover) and (pointer:fine) and (min-width:701px){
+  .copy:not([hidden]){display:block;grid-column:2;justify-self:start;padding:4px 0;font-size:14.5px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+  .copy:hover{color:#fff}
+}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:44px;padding-bottom:52px;color:var(--mut);font-size:14.5px}
 
 /* ---------- Нижня панель (телефон) ---------- */
@@ -256,7 +262,16 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
 /* ---------- Телефон ---------- */
 @media(max-width:700px){
   :root{--pad:18px;--header:66px;--bar:calc(66px + env(safe-area-inset-bottom))}
-  nav{display:none}
+  .burger:not([hidden]){display:grid;place-items:center;width:44px;height:44px;margin:0 8px 0 auto;padding:0;border-radius:8px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  .burger svg{width:20px;height:20px}
+  .burger .x2,.open .burger .x1{display:none}
+  .open .burger .x2{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--header) - var(--bar));overflow-y:auto;overscroll-behavior:contain;padding:4px var(--pad) 10px;background:#100e10;box-shadow:inset 0 1px 0 var(--line),0 30px 40px -20px #000}
+  .open nav{display:block}
+  header.open{background:#070607}
+  nav a{display:flex;align-items:center;min-height:52px;padding:0;font-size:17px}
+  nav a+a{border-top:1px solid var(--line)}
+  nav a:focus-visible{outline-offset:-3px}
   .sec{padding-top:78px}
   .head,.more{margin-bottom:24px}
   .btn{min-height:52px}
@@ -264,7 +279,7 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
   .hero{background:radial-gradient(75% 46% at 62% 38%,rgba(216,20,48,.6),rgba(120,8,26,.32) 50%,transparent 85%)}
   .stage>*{--ws:60.7cqw;--p:calc(100cqw/622)}
   .txt{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(100svh - 66px,860px);padding:calc(70px + .82*var(--ws) + 100px) 0 20px}
-  .word{top:calc(70px - .05em);background-image:linear-gradient(178deg,#ff3a48 12%,#c8102e 46%,#5b0716 88%,#3a0610)}
+  .word{top:calc(70px - .05em);background-image:linear-gradient(178deg,#ff4a56 12%,#ea2742 46%,#dc1f3b 88%,#d21b36)}
   .phone{top:calc(70px + .64*var(--ws));left:29.4cqw}
   .shell{box-shadow:-2px 0 0 #6b1a29,-12px 24px 36px rgba(0,0,0,.8),0 0 50px rgba(255,40,70,.3)}
   .fade{position:absolute;z-index:4;left:calc(-1*var(--pad));right:calc(-1*var(--pad));bottom:0;height:485px;background:linear-gradient(transparent,rgba(7,6,7,.85) 120px,var(--bg) 175px)}
@@ -316,7 +331,8 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
   .say{margin-top:24px}
   .say p{font-size:16.5px}
   .say .bt{margin:20px 0 14px}
-  .call{display:block;text-align:center}
+  .call{display:block;text-align:center;white-space:normal}
+  .call span{white-space:nowrap}
   .foot{display:grid;padding-top:30px;padding-bottom:36px}
 
   .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:#100e10;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease-out,visibility .25s}
@@ -358,7 +374,8 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
 <header>
   <div class="w">
     <a href="#top" class="logo">Захар<span>.</span></a>
-    <nav aria-label="Головне меню">
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="x1" d="M2 5h16M2 10h16M2 15h16"/><path class="x2" d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <nav id="menu" aria-label="Головне меню">
       <a href="#works">Приклади</a>
       <a href="#how">Як працюю</a>
       <a href="#prices">Ціни</a>
@@ -478,7 +495,7 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
     <p>Спершу безкоштовний макет, потім ваше рішення.</p>
   </div>
   <ol class="steps">
-    <li><b aria-hidden="true">1</b><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Подобається, погоджуємо обсяг і ціну. Ні, ви нічого не винні.</p></li>
+    <li><b aria-hidden="true">1</b><h3>Безкоштовний макет</h3><p>Роблю головну сторінку з вашою назвою, послугами й фото. Якщо подобається, погоджуємо обсяг і ціну. Якщо ні, ви нічого не винні.</p></li>
     <li><b aria-hidden="true">2</b><h3>Збираю інформацію</h3><p>Більшість беру з вашого Google і Instagram. Від вас тільки перевірити і дати фото, якщо треба.</p></li>
     <li><b aria-hidden="true">3</b><h3>Роблю весь сайт</h3><p>Візитка готова за 2–3 дні, розширений сайт до 10 днів після отримання матеріалів. Надсилаю посилання, ви перевіряєте все з телефона і компʼютера. Правки в межах погодженого обсягу вношу без обмежень.</p></li>
     <li><b aria-hidden="true">4</b><h3>Оплата і запуск</h3><p>Візитку оплачуєте на картку, коли перевірили готовий сайт. Для розширеного сайту й каталогу: 30% після згоди на макет і ціну, решта після перевірки. Потім підключаю домен.</p></li>
@@ -488,7 +505,7 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
 <section id="prices" class="sec w">
   <div class="head">
     <h2>Ціни</h2>
-    <p>Точну ціну називаю після короткої розмови. Якість однакова, залежить лише обсяг.</p>
+    <p>Точну ціну називаю після короткої розмови. Якість однакова, відрізняється лише обсяг.</p>
   </div>
   <div class="prices">
     <div class="price">
@@ -525,7 +542,7 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
       </ul>
     </div>
   </div>
-  <p class="incl">Домен оплачується окремо. Ви реєструєте його на себе, тож адреса сайту належить вам, а я допоможу з реєстрацією і підключу. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
+  <p class="incl">Домен оплачується окремо: орієнтовно 400–750 грн на рік за адресу .com.ua, залежно від реєстратора. Ви реєструєте його на себе, тож адреса сайту належить вам, а я допоможу з реєстрацією і підключу. Хостинг безкоштовний. Перший місяць дрібні правки (тексти, ціни, фото) безкоштовно.</p>
 </section>
 
 <section id="faq" class="sec w fw">
@@ -549,7 +566,8 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
       <a class="btn" href="viber://chat?number=%2B380688254047">Написати у Viber</a>
       <a class="btn o" href="https://t.me/streetcatspecial" target="_blank" rel="noopener">Написати в Telegram</a>
     </div>
-    <a class="call" href="tel:+380688254047">Або подзвоніть: +380 68 825 40 47</a>
+    <a class="call" href="tel:+380688254047">Або подзвоніть: <span>+380 68 825 40 47</span></a>
+    <button class="copy" id="copy" type="button" hidden>Скопіювати номер</button><span class="sr" id="copied" role="status"></span>
   </div>
 </div></div></div></section>
 </main>
@@ -571,6 +589,34 @@ details p{color:var(--soft);padding:0 40px 24px 0;max-width:680px}
   var header=$('header');
   function onScroll(){header.classList.toggle('on',scrollY>8)}
   onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  // Меню на телефоні
+  var burger=$('#burger');
+  function setMenu(open){header.classList.toggle('open',open);burger.setAttribute('aria-expanded',open)}
+  burger.hidden=false;
+  burger.addEventListener('click',function(){setMenu(!header.classList.contains('open'))});
+  $('#menu').addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('click',function(e){if(!header.contains(e.target))setMenu(false)});
+  header.addEventListener('focusout',function(e){if(e.relatedTarget&&!header.contains(e.relatedTarget))setMenu(false)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&header.classList.contains('open')){setMenu(false);burger.focus()}
+  });
+
+  // «Скопіювати номер»: для комп'ютера, де може не бути Viber
+  var copy=$('#copy'), copied=$('#copied'), copyText=copy.textContent, copyTimer;
+  if(navigator.clipboard){
+    copy.hidden=false;
+    copy.addEventListener('click',function(){
+      navigator.clipboard.writeText('+380688254047').then(function(){
+        copy.textContent=copied.textContent='Номер скопійовано';
+      },function(){
+        copy.textContent=copied.textContent='Не вдалося, виділіть номер';
+      }).then(function(){
+        clearTimeout(copyTimer);
+        copyTimer=setTimeout(function(){copy.textContent=copyText;copied.textContent=''},2500);
+      });
+    });
+  }
 
   // «Усі 9 прикладів»: без JavaScript усі картки просто видно
   var more=$('#more'), rest=$('#rest'), label=more.firstElementChild, openText=label.textContent;
